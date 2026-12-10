@@ -22,6 +22,10 @@ The **authoritative column definitions** are code: `backend/src/packrec/data/spe
 | `shelf_life_experiments.csv` | one observed treatment arm | `experiment_key` |
 | `suitability_labels.csv` | evidence-based suitability label | (none) |
 | `data/mappings/fdc_commodity_map.csv` | commodity → FDC item (human-reviewed) | `commodity` |
+| `data/synthetic/library/*.csv` | **SYNTHETIC** rows in the same formats (`SYN ` prefix) | as above |
+| `data/synthetic/ml/SYNTHETIC_*.csv` | **SYNTHETIC** ML scenario (see `docs/data/synthetic_data.md`) | `scenario_id` |
+
+**Origin rule:** `data/curated/` = real only, `data/synthetic/` = synthetic only (`check_origin`).
 
 ## Conventions
 

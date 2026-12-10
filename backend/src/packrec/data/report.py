@@ -9,6 +9,8 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from datetime import date
 
+import pandas as pd
+
 from packrec.data.validation import Issue
 
 MIN_STUDIES = 15
@@ -20,8 +22,33 @@ def _eligible(rows: list[dict], synthetic: set[str], source_of) -> list[dict]:
             and source_of(r) not in synthetic]
 
 
+def synthetic_section(parsed: dict[str, list[dict]], ml_tables: dict[str, pd.DataFrame],
+                      manifest: dict | None) -> list[str]:
+    """Summary of SYNTHETIC data, reported separately from real-data sufficiency."""
+    synthetic = {r["source_key"] for r in parsed["sources"] if r.get("is_synthetic")}
+    lines = ["", "## SYNTHETIC data (demonstration only; never counted above)", "",
+             "| Table | Synthetic rows | Real rows |", "|---|---|---|"]
+    for table, rows in parsed.items():
+        if rows and "source_key" in rows[0] and table != "sources":
+            n_syn = sum(1 for r in rows if r.get("source_key") in synthetic)
+            lines.append(f"| {table} | {n_syn} | {len(rows) - n_syn} |")
+    if manifest:
+        lines += ["", f"Generator v{manifest['generator_version']}, seed {manifest['seed']}."]
+    for name, df in ml_tables.items():
+        lines += ["", f"**{name}**: {len(df)} rows, {df['group_id'].nunique()} simulated groups, "
+                  f"origin {sorted(set(df['data_origin']))}."]
+        if "is_suitable" in df:
+            lines.append(f"Positive (suitable) rate: {df['is_suitable'].mean():.1%}.")
+        if "shelf_life_days" in df:
+            lines.append("Shelf life (days) median by category: " + ", ".join(
+                f"{k} {v:g}" for k, v in df.groupby("category")["shelf_life_days"].median().items()) + ".")
+    lines += ["", "Synthetic-trained model metrics show only that a model can learn the simulator. "
+              "They are **not** evidence of real-world accuracy."]
+    return lines
+
+
 def build_report(parsed: dict[str, list[dict]], issues: list[Issue],
-                 today: date | None = None) -> str:
+                 today: date | None = None, extra_sections: list[str] | None = None) -> str:
     today = today or date.today()
     synthetic = {r["source_key"] for r in parsed["sources"] if r.get("is_synthetic")}
     category_of = {r["name"]: r["category"] for r in parsed["commodities"]}
@@ -88,6 +115,8 @@ def build_report(parsed: dict[str, list[dict]], issues: list[Issue],
         pos = sum(1 for r in ok_b if r["is_suitable"])
         default = "no (sensitivity analysis only)" if basis == "specification_derived" else "yes"
         lines.append(f"| {basis} | {len(all_b)} | {len(ok_b)} | {pos} / {len(ok_b) - pos} | {default} |")
+
+    lines += extra_sections or []
 
     sev = Counter(i.severity for i in issues)
     lines += ["", "## Validation", "",

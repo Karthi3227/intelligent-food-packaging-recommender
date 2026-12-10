@@ -251,6 +251,70 @@ def has_errors(issues: list[Issue]) -> bool:
     return any(i.severity == ERROR for i in issues)
 
 
+# --- real / synthetic separation (ADR 005) -------------------------------------------
+SYNTHETIC_NAME_PREFIX = "SYN "
+
+
+def check_origin(frames: dict[str, pd.DataFrame], origin: str, label: str) -> list[Issue]:
+    """Every file set holds only one origin.
+
+    * ``real`` (data/curated): no synthetic sources, and no structure named with the SYN prefix.
+    * ``synthetic`` (data/synthetic/library): only synthetic sources, and every structure has the prefix.
+    * Rows may only cite sources defined in the same file set, so origins cannot cross.
+    """
+    if origin not in ("real", "synthetic"):
+        raise ValueError(origin)
+    issues: list[Issue] = []
+    sources = frames["sources"]
+    own = set(sources["source_key"]) if "source_key" in sources else set()
+    for i, r in enumerate(sources.to_dict(orient="records")):
+        try:
+            synthetic = parse_value("bool", r.get("is_synthetic"))
+        except ValueError:
+            continue  # reported by the normal validation
+        if synthetic is not None and synthetic != (origin == "synthetic"):
+            issues.append(Issue(f"{label}/sources", i + 2, "is_synthetic", ERROR,
+                                f"{origin} file set may not contain "
+                                f"{'synthetic' if synthetic else 'real'} source {r['source_key']!r}"))
+    for name, df in frames.items():
+        if name == "sources" or "source_key" not in df.columns:
+            continue
+        for i, key in enumerate(df["source_key"]):
+            if not is_blank(key) and key not in own:
+                issues.append(Issue(f"{label}/{name}", i + 2, "source_key", ERROR,
+                                    f"cites {key!r}, which is not defined in this {origin} file set"))
+    for i, nm in enumerate(frames["structures"].get("name", [])):
+        prefixed = str(nm).startswith(SYNTHETIC_NAME_PREFIX)
+        if prefixed != (origin == "synthetic"):
+            issues.append(Issue(f"{label}/structures", i + 2, "name", ERROR,
+                                f"structure {nm!r}: synthetic structures must, and real ones must "
+                                f"not, start with {SYNTHETIC_NAME_PREFIX!r}"))
+    return issues
+
+
+def read_dataset(curated_dir: Path, synthetic_dir: Path | None = None
+                 ) -> tuple[dict[str, pd.DataFrame], list[Issue]]:
+    """Read real (and optionally synthetic) file sets, check origins, return merged frames."""
+    real = read_curated(curated_dir)
+    issues = check_origin(real, "real", "curated")
+    if synthetic_dir is None:
+        return real, issues
+    syn = read_curated(synthetic_dir)
+    issues += check_origin(syn, "synthetic", "synthetic")
+    merged = {name: pd.concat([real[name], syn[name]], ignore_index=True) for name in real}
+    return merged, issues
+
+
+def require_origin(rows: pd.DataFrame, origin: str) -> pd.DataFrame:
+    """Assert that an ML table holds exactly one origin. Mixed or unlabelled tables raise."""
+    if "data_origin" not in rows.columns:
+        raise SyntheticDataError("table has no data_origin column; origin cannot be proven")
+    found = set(rows["data_origin"].astype(str))
+    if found != {origin}:
+        raise SyntheticDataError(f"expected only {origin!r} rows, found {sorted(found)}")
+    return rows
+
+
 # --- training-eligibility guard (ADR 003) --------------------------------------------
 class SyntheticDataError(RuntimeError):
     """Raised when synthetic data would reach a training pipeline."""

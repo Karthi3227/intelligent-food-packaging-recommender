@@ -13,7 +13,7 @@ from typing import Any
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from packrec.data.validation import Issue, has_errors, read_curated, validate_dataset
+from packrec.data.validation import Issue, has_errors, read_dataset, validate_dataset
 from packrec.db import models as m
 
 
@@ -28,9 +28,16 @@ def _clean(row: dict[str, Any], drop: tuple[str, ...] = ()) -> dict[str, Any]:
     return out
 
 
-def load_dataset(session: Session, curated_dir: Path) -> tuple[dict[str, int], list[Issue]]:
-    """Validate then insert everything in one transaction. Returns (row counts, warnings)."""
-    issues, parsed = validate_dataset(read_curated(curated_dir))
+def load_dataset(session: Session, curated_dir: Path, synthetic_dir: Path | None = None
+                 ) -> tuple[dict[str, int], list[Issue]]:
+    """Validate then insert everything in one transaction. Returns (row counts, warnings).
+
+    With ``synthetic_dir``, the synthetic library is loaded too. Origins are checked first, and
+    each row keeps its source, so synthetic rows stay identifiable (``source.is_synthetic``).
+    """
+    frames, origin_issues = read_dataset(curated_dir, synthetic_dir)
+    issues, parsed = validate_dataset(frames)
+    issues = origin_issues + issues
     if has_errors(issues):
         errors = [str(i) for i in issues if i.severity == "error"]
         raise LoadError(f"{len(errors)} validation error(s):\n" + "\n".join(errors[:50]))

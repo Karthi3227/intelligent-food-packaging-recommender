@@ -1,0 +1,25 @@
+structure,layer_order,material,thickness_um
+SYN LDPE bag 50um,1,Low-density polyethylene,50
+SYN Microperforated BOPP 30um,1,Biaxially oriented polypropylene,30
+SYN BOPP bag 30um,1,Biaxially oriented polypropylene,30
+SYN metBOPP/BOPP snack bag,1,Metallised BOPP,20
+SYN metBOPP/BOPP snack bag,2,Biaxially oriented polypropylene,20
+SYN PET/LDPE lid on APET tray,1,Biaxially oriented PET,12
+SYN PET/LDPE lid on APET tray,2,Low-density polyethylene,50
+SYN PET/EVOH/LDPE barrier lid,1,Biaxially oriented PET,12
+SYN PET/EVOH/LDPE barrier lid,2,Ethylene vinyl alcohol,5
+SYN PET/EVOH/LDPE barrier lid,3,Low-density polyethylene,50
+SYN PA/LDPE vacuum pouch,1,Oriented polyamide 6,20
+SYN PA/LDPE vacuum pouch,2,Low-density polyethylene,60
+SYN PET/ALU/LDPE laminate pouch,1,Biaxially oriented PET,12
+SYN PET/ALU/LDPE laminate pouch,2,Aluminium foil,9
+SYN PET/ALU/LDPE laminate pouch,3,Low-density polyethylene,75
+SYN HDPE pouch 60um,1,High-density polyethylene,60
+SYN PLA pouch 30um,1,Polylactic acid,30
+SYN Paper/LDPE bag,1,Kraft paper,60
+SYN Paper/LDPE bag,2,Low-density polyethylene,20
+SYN PP cup 450um,1,Polypropylene,450
+SYN PVC overwrap on EPS tray,1,Plasticised PVC,12
+SYN PA/EVOH/LDPE vacuum skin pack,1,Oriented polyamide 6,20
+SYN PA/EVOH/LDPE vacuum skin pack,2,Ethylene vinyl alcohol,5
+SYN PA/EVOH/LDPE vacuum skin pack,3,Low-density polyethylene,70

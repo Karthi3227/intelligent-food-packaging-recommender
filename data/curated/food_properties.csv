@@ -107,3 +107,5 @@ Chicken thigh (with skin),fat,16.61,g/100g,,usda-fdc-sr-legacy-2018,fdc_id 17238
 Chicken thigh (with skin),protein,16.52,g/100g,,usda-fdc-sr-legacy-2018,fdc_id 172385; nutrient_id 1003,extracted,
 Chicken thigh (with skin),carbohydrate,0.25,g/100g,,usda-fdc-sr-legacy-2018,fdc_id 172385; nutrient_id 1005,extracted,
 Chicken thigh (with skin),ash,0.81,g/100g,,usda-fdc-sr-legacy-2018,fdc_id 172385; nutrient_id 1007,extracted,
+Chicken thigh (with skin),ph_min,6.02,pH,,ntzimani2023-chicken-map,Section 3.5 ('pH was initially 6.02 +/- 0.2'),extracted,Single reported mean (+/- 0.2) used as min and max
+Chicken thigh (with skin),ph_max,6.02,pH,,ntzimani2023-chicken-map,Section 3.5 ('pH was initially 6.02 +/- 0.2'),extracted,Single reported mean (+/- 0.2) used as min and max

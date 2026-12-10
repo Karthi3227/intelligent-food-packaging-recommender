@@ -1,0 +1,4 @@
+# Generated SYNTHETIC data is checked by SHA-256 (manifest.json): never convert line endings.
+data/synthetic/library/*.csv -text
+data/synthetic/ml/*.csv -text
+data/synthetic/manifest.json -text

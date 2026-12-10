@@ -1,0 +1,3 @@
+source_key,source_type,citation,doi,url,license,accessed_on,reliability_tier,is_synthetic,redistributable,notes
+SYN-packaging-v1,other,SYNTHETIC - packrec.synthetic v1.0.0: packaging properties derived from assumed parameters in data/synthetic/params. NOT measured data.,,,Project-generated synthetic data,,,true,yes,Demonstration only. Order-of-magnitude assumptions; see docs/data/synthetic_data.md.
+SYN-food-properties-v1,other,"SYNTHETIC - packrec.synthetic v1.0.0: food-property gaps (pH, water activity, respiration) from assumed parameters. NOT measured data.",,,Project-generated synthetic data,,,true,yes,Only fills gaps where no real value was collected.

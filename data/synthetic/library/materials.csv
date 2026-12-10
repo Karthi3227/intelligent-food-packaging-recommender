@@ -1,0 +1,12 @@
+name,abbreviation,material_class,food_contact_notes,source_key
+Low-density polyethylene,LDPE,polymer,,SYN-packaging-v1
+Polypropylene,PP,polymer,,SYN-packaging-v1
+Biaxially oriented polypropylene,BOPP,polymer,,SYN-packaging-v1
+Metallised BOPP,metBOPP,composite,,SYN-packaging-v1
+Biaxially oriented PET,BOPET,polymer,,SYN-packaging-v1
+Oriented polyamide 6,BOPA,polymer,,SYN-packaging-v1
+Ethylene vinyl alcohol,EVOH,polymer,,SYN-packaging-v1
+Aluminium foil,ALU,metal,,SYN-packaging-v1
+Plasticised PVC,PVC,polymer,,SYN-packaging-v1
+Polylactic acid,PLA,bio_based_polymer,,SYN-packaging-v1
+Kraft paper,Paper,paper_board,,SYN-packaging-v1

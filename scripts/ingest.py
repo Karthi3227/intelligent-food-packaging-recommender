@@ -2,7 +2,8 @@
 
 Usage (from repo root):
     .venv/Scripts/python.exe scripts/ingest.py --validate-only
-    .venv/Scripts/python.exe scripts/ingest.py --reset          # rebuild data/packrec.db
+    .venv/Scripts/python.exe scripts/ingest.py --reset          # rebuild data/packrec.db (real + SYNTHETIC library)
+    .venv/Scripts/python.exe scripts/ingest.py --reset --real-only
 """
 
 from __future__ import annotations
@@ -16,21 +17,28 @@ from alembic.config import Config
 
 from packrec.core.settings import REPO_ROOT, load_settings
 from packrec.data.loaders import LoadError, load_dataset
-from packrec.data.validation import has_errors, read_curated, validate_dataset
+from packrec.data.validation import has_errors, read_dataset, validate_dataset
 from packrec.db.session import make_engine, make_session_factory
 
 CURATED = REPO_ROOT / "data" / "curated"
+SYNTHETIC_LIBRARY = REPO_ROOT / "data" / "synthetic" / "library"
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--curated", type=Path, default=CURATED)
     ap.add_argument("--validate-only", action="store_true")
+    ap.add_argument("--real-only", action="store_true",
+                    help="do not load the SYNTHETIC packaging library")
     ap.add_argument("--reset", action="store_true",
                     help="delete the SQLite file and re-run migrations first")
     args = ap.parse_args()
 
-    issues, _ = validate_dataset(read_curated(args.curated))
+    synthetic = None if args.real_only else SYNTHETIC_LIBRARY
+    frames, origin_issues = read_dataset(args.curated, synthetic)
+    issues, _ = validate_dataset(frames)
+    issues = origin_issues + issues
+    print(f"file sets: real={args.curated}" + (f", synthetic={synthetic}" if synthetic else ""))
     for issue in issues:
         print(issue)
     print(f"validation: {sum(i.severity == 'error' for i in issues)} error(s), "
@@ -52,7 +60,7 @@ def main() -> int:
     engine = make_engine(url=url)
     try:
         with make_session_factory(engine)() as session:
-            counts, _warnings = load_dataset(session, args.curated)
+            counts, _warnings = load_dataset(session, args.curated, synthetic)
     except LoadError as exc:
         print(f"load failed: {exc}", file=sys.stderr)
         return 1

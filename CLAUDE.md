@@ -40,9 +40,10 @@ React + TypeScript, Git/GitHub.
 
 **Current status (2026-12-10):** Phase 1 committed (`dd29eb3`). Phase 2 plan approved (P1-P9
 as recommended). Infrastructure, FDC + FDA pH reference data and the meat **pilot** are done
-(uncommitted). The user then changed the data strategy: **stop large paper searches**, keep the collected
-real data, and add clearly labelled synthetic datasets so the ML pipeline and app can be demonstrated.
-The synthetic-data plan was presented and is awaiting approval. Nothing synthetic has been generated yet.
+(uncommitted). Phase 2 real-data work committed (`6477a03`). The user then changed the data strategy: no more large
+paper searches; keep the real data; add labelled synthetic data. The synthetic plan was **approved and
+implemented** (`packrec.synthetic`, `data/synthetic/`, ADR 005). It is awaiting review and commit approval.
+Next phase: 3 (ML + rules + optimizer), and it needs a plan and approval first.
 
 **Scope (user decision):** a portfolio project. A **locally running** full-stack app demonstrated on a
 laptop. No cloud hosting or production infrastructure. Use local datasets and locally saved models,

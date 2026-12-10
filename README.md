@@ -8,6 +8,10 @@ food-safety certification.
 **Status:** Phase 2 (data) of 8, in progress. See `CLAUDE.md` for the phase plan and project rules.
 Runs fully locally: SQLite database file, local datasets, no server needed.
 
+**Data:** real reference data (USDA FDC composition, FDA pH, one published shelf-life study) plus
+**clearly labelled synthetic** packaging and scenario data for demonstrating the ML pipeline
+(`data/synthetic/`, ADR 005). Synthetic-trained model scores are not real-world accuracy.
+
 ## Repository layout
 
 ```
@@ -33,7 +37,8 @@ python -m venv .venv
 
 ```bash
 .venv/Scripts/python.exe scripts/ingest.py --validate-only   # check data/curated/*.csv
-.venv/Scripts/python.exe scripts/ingest.py --reset           # rebuild data/packrec.db
+.venv/Scripts/python.exe scripts/generate_synthetic.py      # regenerate SYNTHETIC demo data
+.venv/Scripts/python.exe scripts/ingest.py --reset           # rebuild data/packrec.db (real + synthetic library)
 .venv/Scripts/python.exe scripts/data_report.py              # sufficiency report
 ```
 

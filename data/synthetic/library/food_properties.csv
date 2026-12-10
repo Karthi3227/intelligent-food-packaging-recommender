@@ -1,0 +1,59 @@
+commodity,property_name,value,unit,measurement_temp_c,source_key,source_locator,verification_status,notes
+Strawberry,water_activity,0.99,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Strawberry,respiration_rate,9.49,mg CO2/(kg*h),0,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Strawberry,respiration_rate,15,mg CO2/(kg*h),5,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Strawberry,respiration_rate,23.7,mg CO2/(kg*h),10,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Strawberry,respiration_rate,59.3,mg CO2/(kg*h),20,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Lettuce (romaine),water_activity,0.99,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Lettuce (romaine),respiration_rate,6.32,mg CO2/(kg*h),0,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Lettuce (romaine),respiration_rate,10,mg CO2/(kg*h),5,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Lettuce (romaine),respiration_rate,15.8,mg CO2/(kg*h),10,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Lettuce (romaine),respiration_rate,39.5,mg CO2/(kg*h),20,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Lettuce (iceberg),water_activity,0.99,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Lettuce (iceberg),respiration_rate,3.79,mg CO2/(kg*h),0,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Lettuce (iceberg),respiration_rate,6,mg CO2/(kg*h),5,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Lettuce (iceberg),respiration_rate,9.49,mg CO2/(kg*h),10,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Lettuce (iceberg),respiration_rate,23.7,mg CO2/(kg*h),20,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Mushroom (white button),water_activity,0.99,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Mushroom (white button),respiration_rate,19,mg CO2/(kg*h),0,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Mushroom (white button),respiration_rate,30,mg CO2/(kg*h),5,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Mushroom (white button),respiration_rate,47.4,mg CO2/(kg*h),10,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Mushroom (white button),respiration_rate,119,mg CO2/(kg*h),20,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Tomato,water_activity,0.99,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Tomato,respiration_rate,3.16,mg CO2/(kg*h),0,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Tomato,respiration_rate,5,mg CO2/(kg*h),5,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Tomato,respiration_rate,7.91,mg CO2/(kg*h),10,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Tomato,respiration_rate,19.8,mg CO2/(kg*h),20,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Apple,water_activity,0.98,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Apple,respiration_rate,1.9,mg CO2/(kg*h),0,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Apple,respiration_rate,3,mg CO2/(kg*h),5,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Apple,respiration_rate,4.74,mg CO2/(kg*h),10,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Apple,respiration_rate,11.9,mg CO2/(kg*h),20,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Beef (ground 80/20),ph_min,5.6,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Beef (ground 80/20),ph_max,5.6,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Beef (ground 80/20),water_activity,0.99,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Beef (top sirloin steak),ph_min,5.6,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Beef (top sirloin steak),ph_max,5.6,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Beef (top sirloin steak),water_activity,0.99,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Chicken breast (skinless),ph_min,5.9,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Chicken breast (skinless),ph_max,5.9,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Chicken breast (skinless),water_activity,0.99,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Chicken thigh (with skin),water_activity,0.99,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Pork loin,ph_min,5.7,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Pork loin,ph_max,5.7,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Pork loin,water_activity,0.99,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Mozzarella (whole milk),ph_min,5.3,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Mozzarella (whole milk),ph_max,5.3,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Mozzarella (whole milk),water_activity,0.97,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Ricotta (whole milk),ph_min,6,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Ricotta (whole milk),ph_max,6,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Ricotta (whole milk),water_activity,0.98,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Cheddar,water_activity,0.95,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Cottage cheese (creamed),water_activity,0.99,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Potato chips (plain salted),ph_min,6,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Potato chips (plain salted),ph_max,6,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Potato chips (plain salted),water_activity,0.2,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Peanuts (dry-roasted salted),ph_min,6.3,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Peanuts (dry-roasted salted),ph_max,6.3,pH,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Peanuts (dry-roasted salted),water_activity,0.3,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption
+Saltine crackers,water_activity,0.3,aw,,SYN-food-properties-v1,generated,,SYNTHETIC assumption

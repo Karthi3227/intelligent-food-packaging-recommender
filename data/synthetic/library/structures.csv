@@ -1,0 +1,15 @@
+name,package_format,total_thickness_um,is_multilayer,is_heat_sealable,description
+SYN LDPE bag 50um,bag,50,false,true,SYNTHETIC. Monolayer LDPE bag.
+SYN Microperforated BOPP 30um,bag,30,false,true,SYNTHETIC. Microperforated BOPP film for produce; perforations add a fixed OTR.
+SYN BOPP bag 30um,bag,30,false,true,SYNTHETIC. Monolayer BOPP bag.
+SYN metBOPP/BOPP snack bag,bag,40,true,true,SYNTHETIC. Metallised BOPP outside laminated to heat-sealable BOPP inside.
+SYN PET/LDPE lid on APET tray,tray_lidding,62,true,true,SYNTHETIC. Lidding film only is modelled; tray assumed not limiting.
+SYN PET/EVOH/LDPE barrier lid,tray_lidding,67,true,true,SYNTHETIC. High-barrier MAP lidding; tray assumed not limiting.
+SYN PA/LDPE vacuum pouch,pouch,80,true,true,SYNTHETIC. Standard vacuum pouch.
+SYN PET/ALU/LDPE laminate pouch,pouch,96,true,true,SYNTHETIC. Foil laminate pouch.
+SYN HDPE pouch 60um,pouch,60,false,true,SYNTHETIC. Monolayer HDPE pouch.
+SYN PLA pouch 30um,pouch,30,false,true,SYNTHETIC. Bio-based monolayer pouch.
+SYN Paper/LDPE bag,bag,80,true,true,SYNTHETIC. Paper bag with PE sealant coating.
+SYN PP cup 450um,other,450,false,true,SYNTHETIC. Rigid PP cup; lid assumed not limiting.
+SYN PVC overwrap on EPS tray,wrap,12,false,false,SYNTHETIC. Cling-film overwrap; EPS tray assumed not limiting.
+SYN PA/EVOH/LDPE vacuum skin pack,tray_lidding,95,true,true,SYNTHETIC. High-barrier skin pack top web.

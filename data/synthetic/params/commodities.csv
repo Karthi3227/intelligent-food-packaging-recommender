@@ -1,0 +1,19 @@
+commodity,category,mechanism,t_ref_c,base_life_days,q10,storage_temps_c,chilling_threshold_c,respiration_ref_mg_kg_h,resp_q10,ph_assumed,aw_assumed,soft_cheese,moisture_capacity,ox_base_days,basis
+Strawberry,fresh_fruits_vegetables,respiration,5,5,3.0,0|2|5|8|10|15|20,,15,2.5,,0.99,,,,assumption (synthetic)
+Lettuce (romaine),fresh_fruits_vegetables,respiration,5,10,2.5,0|2|5|8|10|15,,10,2.5,,0.99,,,,assumption (synthetic)
+Lettuce (iceberg),fresh_fruits_vegetables,respiration,5,14,2.5,0|2|5|8|10|15,,6,2.5,,0.99,,,,assumption (synthetic)
+Mushroom (white button),fresh_fruits_vegetables,respiration,5,5,3.0,0|2|5|8|10|15|20,,30,2.5,,0.99,,,,assumption (synthetic)
+Tomato,fresh_fruits_vegetables,respiration,12,10,2.5,8|10|12|15|20|25,10,5,2.5,,0.99,,,,assumption (synthetic); chilling-sensitive below 10 C
+Apple,fresh_fruits_vegetables,respiration,1,120,2.5,0|1|5|10|15|20,,3,2.5,,0.98,,,,assumption (synthetic)
+Beef (ground 80/20),chilled_meat_poultry,microbial,4,3,3.0,0|2|4|7|10,,,,5.6,0.99,,,,assumption (synthetic)
+Beef (top sirloin steak),chilled_meat_poultry,microbial,4,5,3.0,0|2|4|7|10,,,,5.6,0.99,,,,assumption (synthetic)
+Chicken breast (skinless),chilled_meat_poultry,microbial,4,5,3.0,0|2|4|7|10,,,,5.9,0.99,,,,assumption (synthetic)
+Chicken thigh (with skin),chilled_meat_poultry,microbial,4,6,3.0,0|2|4|7|10,,,,,0.99,,,,assumption (synthetic); real pH used from Ntzimani 2023
+Pork loin,chilled_meat_poultry,microbial,4,6,3.0,0|2|4|7|10,,,,5.7,0.99,,,,assumption (synthetic)
+Mozzarella (whole milk),dairy_cheese,microbial,4,14,2.5,2|4|7|10|15,,,,5.3,0.97,true,,,assumption (synthetic)
+Ricotta (whole milk),dairy_cheese,microbial,4,10,2.5,2|4|7|10|15,,,,6.0,0.98,true,,,assumption (synthetic)
+Cheddar,dairy_cheese,microbial,4,60,2.5,2|4|7|10|15,,,,,0.95,false,,,assumption (synthetic)
+Cottage cheese (creamed),dairy_cheese,microbial,4,14,2.5,2|4|7|10|15,,,,,0.99,true,,,assumption (synthetic)
+Potato chips (plain salted),dry_snacks,moisture_oxidation,20,,2.0,15|20|25|30|35,,,,6.0,0.20,,220,60,assumption (synthetic)
+Peanuts (dry-roasted salted),dry_snacks,moisture_oxidation,20,,2.0,15|20|25|30|35,,,,6.3,0.30,,600,90,assumption (synthetic)
+Saltine crackers,dry_snacks,moisture_oxidation,20,,2.0,15|20|25|30|35,,,,,0.30,,300,180,assumption (synthetic)

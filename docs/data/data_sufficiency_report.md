@@ -7,16 +7,16 @@ Only **verified, non-synthetic** rows count toward sufficiency. Thresholds (at l
 
 | Table | Rows | Verified |
 |---|---|---|
-| sources | 3 | - |
+| sources | 5 | - |
 | commodities | 18 | - |
-| food_properties | 108 | 0 |
-| materials | 1 | - |
-| structures | 2 | - |
-| structure_layers | 1 | - |
-| barrier_properties | 0 | - |
-| mechanical_properties | 0 | - |
-| cost_records | 0 | - |
-| sustainability_records | 0 | - |
+| food_properties | 168 | 0 |
+| materials | 12 | - |
+| structures | 16 | - |
+| structure_layers | 25 | - |
+| barrier_properties | 28 | 0 |
+| mechanical_properties | 27 | 0 |
+| cost_records | 14 | 0 |
+| sustainability_records | 14 | 0 |
 | studies | 1 | - |
 | shelf_life_experiments | 6 | 0 |
 | suitability_labels | 0 | - |
@@ -40,6 +40,28 @@ Only **verified, non-synthetic** rows count toward sufficiency. Thresholds (at l
 | experimental | 0 | 0 | 0 / 0 | yes |
 | specification_derived | 0 | 0 | 0 / 0 | no (sensitivity analysis only) |
 | expert_review | 0 | 0 | 0 / 0 | yes |
+
+## SYNTHETIC data (demonstration only; never counted above)
+
+| Table | Synthetic rows | Real rows |
+|---|---|---|
+| food_properties | 58 | 110 |
+| materials | 11 | 1 |
+| barrier_properties | 28 | 0 |
+| mechanical_properties | 27 | 0 |
+| cost_records | 14 | 0 |
+| sustainability_records | 14 | 0 |
+| studies | 0 | 1 |
+
+Generator v1.0.0, seed 42.
+
+**SYNTHETIC_shelf_life_scenarios**: 2160 rows, 108 simulated groups, origin ['synthetic'].
+Shelf life (days) median by category: chilled_meat_poultry 7, dairy_cheese 14, dry_snacks 27.75, fresh_fruits_vegetables 8.
+
+**SYNTHETIC_suitability_scenarios**: 2700 rows, 108 simulated groups, origin ['synthetic'].
+Positive (suitable) rate: 43.8%.
+
+Synthetic-trained model metrics show only that a model can learn the simulator. They are **not** evidence of real-world accuracy.
 
 ## Validation
 

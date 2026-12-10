@@ -1,0 +1,15 @@
+name,package_format,layers,perforation_otr_add,atmospheres,categories,description
+SYN LDPE bag 50um,bag,LDPE:50,0,air|map,fresh_fruits_vegetables|dairy_cheese|dry_snacks,Monolayer LDPE bag
+SYN Microperforated BOPP 30um,bag,BOPP:30,20000,air|map,fresh_fruits_vegetables,Microperforated BOPP film for produce; perforations add a fixed OTR
+SYN BOPP bag 30um,bag,BOPP:30,0,air|map,fresh_fruits_vegetables|dry_snacks,Monolayer BOPP bag
+SYN metBOPP/BOPP snack bag,bag,metBOPP:20|BOPP:20,0,air|map,dry_snacks,Metallised BOPP outside laminated to heat-sealable BOPP inside
+SYN PET/LDPE lid on APET tray,tray_lidding,BOPET:12|LDPE:50,0,air|map,chilled_meat_poultry|dairy_cheese|fresh_fruits_vegetables,Lidding film only is modelled; tray assumed not limiting
+SYN PET/EVOH/LDPE barrier lid,tray_lidding,BOPET:12|EVOH:5|LDPE:50,0,map,chilled_meat_poultry|dairy_cheese,High-barrier MAP lidding; tray assumed not limiting
+SYN PA/LDPE vacuum pouch,pouch,BOPA:20|LDPE:60,0,vacuum,chilled_meat_poultry|dairy_cheese,Standard vacuum pouch
+SYN PET/ALU/LDPE laminate pouch,pouch,BOPET:12|ALU:9|LDPE:75,0,air|vacuum|map,dry_snacks|dairy_cheese,Foil laminate pouch
+SYN HDPE pouch 60um,pouch,HDPE:60,0,air|map,chilled_meat_poultry|dairy_cheese|fresh_fruits_vegetables,Monolayer HDPE pouch
+SYN PLA pouch 30um,pouch,PLA:30,0,air,fresh_fruits_vegetables|dairy_cheese|dry_snacks,Bio-based monolayer pouch
+SYN Paper/LDPE bag,bag,Paper:60|LDPE:20,0,air,dry_snacks|fresh_fruits_vegetables,Paper bag with PE sealant coating
+SYN PP cup 450um,other,PP:450,0,air|map,dairy_cheese|dry_snacks,Rigid PP cup; lid assumed not limiting
+SYN PVC overwrap on EPS tray,wrap,PVC:12,0,air,chilled_meat_poultry|fresh_fruits_vegetables,Cling-film overwrap; EPS tray assumed not limiting
+SYN PA/EVOH/LDPE vacuum skin pack,tray_lidding,BOPA:20|EVOH:5|LDPE:70,0,vacuum,chilled_meat_poultry|dairy_cheese,High-barrier skin pack top web

@@ -1,0 +1,52 @@
+{
+  "notice": "SYNTHETIC DATA - generated for demonstration; not measurements or evidence.",
+  "generator_version": "1.0.0",
+  "seed": 42,
+  "files": {
+    "library/barrier_properties.csv": {
+      "rows": 28,
+      "sha256": "df96ac8d39fe188148e756d1f878f393a1aa648a16e251692a735453348ef0a4"
+    },
+    "library/cost_records.csv": {
+      "rows": 14,
+      "sha256": "8f5a05c95e30c999d235af9e426e7ce679b3b4d049c1666e6ed348128e990820"
+    },
+    "library/food_properties.csv": {
+      "rows": 58,
+      "sha256": "9cbd9e2040356b4067925947cf770ffc8396104921905ad11c78e4e384a05860"
+    },
+    "library/materials.csv": {
+      "rows": 11,
+      "sha256": "4b5488904a0abd28c60f25bf6cb98c8374b31e6e2227fa19f98cde8a765b2c25"
+    },
+    "library/mechanical_properties.csv": {
+      "rows": 27,
+      "sha256": "10c19fd5d16a599f3b9976493a4286b37be70a5eee1c09aa86b7298bf4650b7f"
+    },
+    "library/sources.csv": {
+      "rows": 2,
+      "sha256": "893135f833961b12c82cb4b76a4d8ca4cf4076589f018e10f99bca1f9533f41e"
+    },
+    "library/structure_layers.csv": {
+      "rows": 24,
+      "sha256": "df9f2f4a5461a8b490565d22a9f5b67d1229eca910d553c0ef7ae6f41b6345ab"
+    },
+    "library/structures.csv": {
+      "rows": 14,
+      "sha256": "9410d63616b227040501c165ca846d9742687dfb3e994b181827d733116b741b"
+    },
+    "library/sustainability_records.csv": {
+      "rows": 14,
+      "sha256": "6ecaab7837f01fae3e3fbf2b2439f6bad86361bc72be37ae89fbabf899f1fb63"
+    },
+    "ml/SYNTHETIC_shelf_life_scenarios.csv": {
+      "rows": 2160,
+      "sha256": "8b08e57945f0c81a258e42aee801ccbf64bc5375edd3f3a5703813831dd49c36"
+    },
+    "ml/SYNTHETIC_suitability_scenarios.csv": {
+      "rows": 2700,
+      "sha256": "b5ff79bc0ab32a35eed500a6eaf0f1f1e8cc3d1ba137215493be1c0603681116"
+    }
+  },
+  "suitability_positive_rate": 0.4378
+}
