@@ -1,0 +1,35 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Local databases and scratch files
+*.db
+*.sqlite
+*.sqlite3
+
+# Trained model artifacts (tracked via metadata in docs/model_cards, not in Git)
+artifacts/models/*
+!artifacts/models/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node / frontend (Phase 7)
+node_modules/
+frontend/dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
