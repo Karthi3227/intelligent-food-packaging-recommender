@@ -38,12 +38,12 @@ React + TypeScript, Git/GitHub.
   limitations/improvements, and a short interview-oriented learning summary.
 - The user is an AIML student building this for internships. Explanations should teach, not just report.
 
-**Current status (2026-12-10):** Phase 1 committed (`dd29eb3`). Phase 2 plan approved (P1-P9
-as recommended). Infrastructure, FDC + FDA pH reference data and the meat **pilot** are done
-(uncommitted). Phase 2 real-data work committed (`6477a03`). The user then changed the data strategy: no more large
-paper searches; keep the real data; add labelled synthetic data. The synthetic plan was **approved and
-implemented** (`packrec.synthetic`, `data/synthetic/`, ADR 005). It is awaiting review and commit approval.
-Next phase: 3 (ML + rules + optimizer), and it needs a plan and approval first.
+**Current status (2026-12-10):** Phase 1 committed (`dd29eb3`). Phase 2 (real reference data,
+meat pilot, synthetic data) committed (`6477a03`, `b5f4bf7`) and pushed to GitHub `origin/main`
+(Karthi3227/intelligent-food-packaging-recommender, public). Phase 3 plan approved and implemented
+(`packrec.features/ml/rules/optimization/recommendation`, ADR 006/007, `docs/ml/model_report.md`).
+It is awaiting review and commit approval. Next: Phase 4 (FastAPI, React, integration) needs a plan
+and approval first.
 
 **Scope (user decision):** a portfolio project. A **locally running** full-stack app demonstrated on a
 laptop. No cloud hosting or production infrastructure. Use local datasets and locally saved models,
@@ -60,8 +60,9 @@ and prefer simple, reliable local tools. Phase 4 means "local run scripts + docs
 - Do not discard or rewrite existing migrations without explaining the impact and getting approval.
 
 **Environment facts:**
-- Python 3.14 venv at `.venv/`. Approved deps: SQLAlchemy, Alembic, pandas, pytest.
-  Not approved: psycopg, PyYAML (Phase 5), pydantic-settings.
+- Python 3.14 venv at `.venv/`. Approved deps: SQLAlchemy, Alembic, pandas, pytest, and for
+  Phase 3: scikit-learn, xgboost, matplotlib, PyYAML. Not approved: psycopg, pydantic-settings, SHAP.
+- Models: `scripts/train_models.py --mode demo-synthetic` → `artifacts/models/DEMO-*` (gitignored).
 - Tests: `cd backend && ../.venv/Scripts/python.exe -m pytest -q`
 - Database: **SQLite** `data/packrec.db` (ADR 004), rebuilt from `data/curated/` by
   `scripts/ingest.py --reset`. The schema stays PostgreSQL-compatible.

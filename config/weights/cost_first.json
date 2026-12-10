@@ -1,0 +1,7 @@
+{
+  "name": "cost_first",
+  "description": "Prioritise low packaging cost once safety rules are met.",
+  "illustrative": true,
+  "note": "Illustrative weights for demonstration. Not scientifically validated; adjust to your priorities.",
+  "weights": {"suitability": 0.25, "shelf_life_margin": 0.15, "cost": 0.45, "recyclability": 0.10, "carbon": 0.05}
+}

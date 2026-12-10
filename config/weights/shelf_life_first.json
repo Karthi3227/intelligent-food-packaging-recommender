@@ -1,0 +1,7 @@
+{
+  "name": "shelf_life_first",
+  "description": "Prioritise suitability and shelf-life margin (e.g. long supply chains).",
+  "illustrative": true,
+  "note": "Illustrative weights for demonstration. Not scientifically validated; adjust to your priorities.",
+  "weights": {"suitability": 0.40, "shelf_life_margin": 0.40, "cost": 0.10, "recyclability": 0.05, "carbon": 0.05}
+}

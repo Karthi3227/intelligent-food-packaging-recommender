@@ -1,0 +1,139 @@
+# Food-science rule set for packaging candidates (Phase 3, ADR 007).
+#
+# * hard  -> the candidate is EXCLUDED (shown with the reason, never ranked)
+# * soft  -> a WARNING attached to the candidate (it is still ranked)
+# A rule FIRES when ALL its conditions hold. If a needed value is missing, the rule is
+# reported as "not evaluable" (never silently passed).
+#
+# Rules encode general, widely taught food-packaging principles. Thresholds are
+# illustrative screening values for this demonstration system, NOT validated regulatory limits.
+# They are written independently of the synthetic data simulator (no shared code or constants).
+#
+# Operators: eq, ne, in, not_in, lt, le, gt, ge, is_true, is_false
+version: "1.0.0"
+rules:
+  - id: R-H01
+    title: Fast-respiring produce in a low-permeability sealed pack
+    severity: hard
+    when:
+      - {field: category, op: eq, value: fresh_fruits_vegetables}
+      - {field: respiration_rate_mg_kg_h, op: ge, value: 20}
+      - {field: otr_cm3_m2_day_atm, op: lt, value: 1000}
+      - {field: is_heat_sealable, op: is_true}
+    message: "Respiration {respiration_rate_mg_kg_h:.0f} mg CO2/(kg*h) at {storage_temp_c:g} °C is too fast for OTR {otr_cm3_m2_day_atm:.0f}: oxygen would be depleted (anaerobic risk)."
+    rationale: Produce keeps respiring after harvest. If the film admits oxygen more slowly than the product consumes it, the pack turns anaerobic, causing fermentation, off-odours and a pathogen risk.
+    source: General principle of equilibrium modified-atmosphere packaging (EMAP) of fresh produce.
+
+  - id: R-H02
+    title: Vacuum packing of fresh produce
+    severity: hard
+    when:
+      - {field: category, op: eq, value: fresh_fruits_vegetables}
+      - {field: atmosphere, op: eq, value: vacuum}
+    message: Vacuum is not suitable for living, respiring produce (anaerobic conditions, crushing).
+    rationale: Removing all oxygen forces anaerobic respiration in live tissue.
+    source: General principle of produce physiology.
+
+  - id: R-H03
+    title: Unsealed pack for regional or long-distance transport
+    severity: hard
+    when:
+      - {field: is_heat_sealable, op: is_false}
+      - {field: transport_mode, op: in, value: [regional, long_distance]}
+    message: "An overwrap without a heat seal cannot be relied on to stay closed in {transport_mode} distribution."
+    rationale: Non-sealed overwraps open under handling and vibration, exposing the food.
+    source: General packaging-integrity principle.
+
+  - id: R-H04
+    title: Modified atmosphere without a sealed pack
+    severity: hard
+    when:
+      - {field: atmosphere, op: in, value: [vacuum, map]}
+      - {field: is_heat_sealable, op: is_false}
+    message: "A {atmosphere} atmosphere cannot be held by a pack that is not heat sealed."
+    rationale: Vacuum and MAP require a hermetic seal; otherwise the gas composition equilibrates with air.
+    source: General MAP principle.
+
+  - id: R-H05
+    title: Very high water-vapour transmission for a dry snack
+    severity: hard
+    when:
+      - {field: category, op: eq, value: dry_snacks}
+      - {field: wvtr_g_m2_day, op: gt, value: 50}
+    message: "WVTR {wvtr_g_m2_day:.0f} g/(m2*day) would let a moisture-sensitive dry snack go soft quickly."
+    rationale: Crispness of low-water-activity snacks is lost when they absorb moisture.
+    source: General principle of moisture-sensitive food packaging.
+
+  - id: R-S01
+    title: Low gas barrier for a protective atmosphere
+    severity: soft
+    when:
+      - {field: category, op: in, value: [chilled_meat_poultry, dairy_cheese, dry_snacks]}
+      - {field: atmosphere, op: in, value: [vacuum, map]}
+      - {field: otr_cm3_m2_day_atm, op: gt, value: 200}
+    message: "OTR {otr_cm3_m2_day_atm:.0f} is high for {atmosphere}: the protective atmosphere may not be maintained for long."
+    rationale: Vacuum and MAP benefits decay as oxygen permeates the film.
+    source: General MAP principle.
+
+  - id: R-S02
+    title: Storage above the typical chilled range
+    severity: soft
+    scope: request
+    when:
+      - {field: category, op: in, value: [chilled_meat_poultry, dairy_cheese]}
+      - {field: storage_temp_c, op: gt, value: 5}
+    message: "{storage_temp_c:g} °C is above typical chilled storage; packaging cannot compensate for temperature abuse."
+    rationale: Microbial growth rises steeply with temperature; cold chain control comes first.
+    source: General food-safety principle (cold-chain management).
+
+  - id: R-S03
+    title: Chilling-sensitive produce stored cold
+    severity: soft
+    scope: request
+    when:
+      - {field: commodity, op: in, value: ["Tomato"]}
+      - {field: storage_temp_c, op: lt, value: 10}
+    message: "{commodity} is chilling-sensitive; {storage_temp_c:g} °C risks chilling injury."
+    rationale: Tropical/subtropical produce suffers physiological injury below about 10–12 °C.
+    source: General postharvest principle.
+
+  - id: R-S04
+    title: Fatty snack in a pack without a light barrier
+    severity: soft
+    when:
+      - {field: category, op: eq, value: dry_snacks}
+      - {field: fat_g100g, op: ge, value: 20}
+      - {field: light_barrier, op: is_false}
+    message: "Fat {fat_g100g:.0f} g/100 g: light accelerates rancidity; an opaque or metallised pack is preferable."
+    rationale: Light catalyses lipid photo-oxidation.
+    source: General principle of lipid oxidation.
+
+  - id: R-S05
+    title: Low tensile strength for long-distance transport
+    severity: soft
+    when:
+      - {field: transport_mode, op: eq, value: long_distance}
+      - {field: tensile_strength_mpa, op: lt, value: 20}
+    message: "Tensile strength {tensile_strength_mpa:.0f} MPa may be marginal for long-distance handling."
+    rationale: Weak films tear or puncture more easily under distribution stresses.
+    source: General packaging-integrity principle.
+
+  - id: R-S06
+    title: Soft, moist cheese in a very vapour-permeable pack
+    severity: soft
+    when:
+      - {field: category, op: eq, value: dairy_cheese}
+      - {field: moisture_g100g, op: ge, value: 50}
+      - {field: wvtr_g_m2_day, op: gt, value: 50}
+    message: "Moisture {moisture_g100g:.0f} g/100 g with WVTR {wvtr_g_m2_day:.0f}: the cheese surface may dry out."
+    rationale: High-moisture cheeses lose weight and texture through permeable films.
+    source: General principle of moisture loss.
+
+  - id: R-S07
+    title: Not recyclable
+    severity: soft
+    when:
+      - {field: recyclability_class, op: eq, value: not_recyclable}
+    message: Multi-material structure, not recyclable in common collection systems (synthetic classification).
+    rationale: Mixed-polymer or foil laminates cannot be separated in mechanical recycling.
+    source: General recyclability principle; classification itself is synthetic (see docs/data/synthetic_data.md).

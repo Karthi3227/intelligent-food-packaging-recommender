@@ -1,0 +1,7 @@
+{
+  "name": "sustainability_first",
+  "description": "Prioritise recyclability and low material carbon intensity.",
+  "illustrative": true,
+  "note": "Illustrative weights for demonstration. Not scientifically validated; adjust to your priorities.",
+  "weights": {"suitability": 0.25, "shelf_life_margin": 0.15, "cost": 0.10, "recyclability": 0.30, "carbon": 0.20}
+}

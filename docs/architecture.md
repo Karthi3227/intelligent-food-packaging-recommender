@@ -6,7 +6,7 @@
 User input (commodity, storage, transport, target shelf life, weight profile)
    │
    ▼
-Recommendation orchestrator (Phase 5)
+Recommendation orchestrator (implemented in Phase 3: packrec.recommendation, ADR 007)
    1. Context builder: commodity properties + candidate structures (DB via repositories)
    2. Rule engine: hard constraints → feasible set + rejected (with rule IDs and reasons)
                    soft rules → warnings
@@ -15,9 +15,11 @@ Recommendation orchestrator (Phase 5)
    5. ML-2 shelf-life regressor   → predicted days + applicability-domain flag
    6. Optimizer: normalize objectives → weighted score → ranking (Pareto strategy later)
    7. Explanation builder: rules fired, score breakdown, evidence, limitations, versions
+   (Phase 3 adds: domain filter before rules, and the hybrid agreement rule: recommend only
+    when P(suitable) >= 0.5 AND predicted shelf life >= target; ADR 006)
    │
    ▼
-FastAPI (Phase 6) → React dashboard (Phase 7); each request is audited in recommendation_request/_result
+FastAPI → React dashboard (Phase 4); each request is audited in recommendation_request/_result
 ```
 
 ## Layering rules
@@ -27,26 +29,28 @@ FastAPI (Phase 6) → React dashboard (Phase 7); each request is audited in reco
 | Config | `packrec.core` | stdlib | anything else in packrec |
 | Persistence | `packrec.db` | core, SQLAlchemy | rules / models / optimizer |
 | Data processing | `packrec.data` (Phase 2) | core | API |
-| Features | `packrec.features` (Phase 4) | core | DB |
-| ML | `packrec.models` (Phase 4) | features | DB, API |
-| Rules | `packrec.rules` (Phase 5) | core, YAML config | DB, ML |
-| Optimization | `packrec.optimization` (Phase 5) | core | DB, ML |
-| Orchestration | `packrec.recommendation` (Phase 5) | all of the above | HTTP concerns |
-| API | `packrec.api` (Phase 6) | recommendation, db | business logic |
+| Features | `packrec.features` (Phase 3) | core | DB |
+| ML | `packrec.ml` (Phase 3) | features | DB, API |
+| Rules | `packrec.rules` (Phase 3) | core, YAML config | DB, ML |
+| Optimization | `packrec.optimization` (Phase 3) | core | DB, ML |
+| Orchestration | `packrec.recommendation` (Phase 3) | all of the above; only its `Repository` reads the DB | HTTP concerns |
+| API | `packrec.api` (Phase 4) | recommendation, db | business logic |
 
 The rule engine, the ML models and the optimizer are **pure**: they take plain objects in and give
 results out. This keeps them unit-testable and replaceable.
 
-## Component interfaces (planned for Phase 5; signatures may be refined)
+## Component interfaces (as implemented in Phase 3)
 
 ```python
-RuleEngine.evaluate(ctx: FoodContext, cands: list[Candidate]) -> list[RuleOutcome]
-SuitabilityModel.predict(rows: DataFrame) -> list[SuitabilityResult]   # prob, domain_flag
-ShelfLifeModel.predict(rows: DataFrame) -> list[ShelfLifeResult]       # days, domain_flag
-Optimizer.rank(options: list[ScoredOption], weights: WeightProfile) -> RankingResult
+rules.evaluate(ruleset: RuleSet, context: Mapping, scope="candidate") -> list[RuleOutcome]
+Model.predict_proba(frame) -> ndarray                    # suitability, P(suitable)
+Model.predict_days(frame) -> (days, spread_lo, spread_hi) # shelf life (RF tree spread)
+Model.domain_warnings(row) -> list[str]                  # out-of-domain flags
+RankingStrategy.rank(list[CandidateScores], WeightProfile) -> list[RankedCandidate]
+RecommendationService.recommend(request, FoodRecord, list[StructureRecord]) -> RecommendationResult
 ```
 
-## ML workflow (Phase 4)
+## ML workflow (Phase 3, ADR 006)
 
 Training: validated tables, with synthetic sources refused → shared feature builder → sklearn Pipeline
 (preprocessing fitted inside CV) → GroupKFold / LeaveOneGroupOut by `study_id` → baselines vs

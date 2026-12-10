@@ -5,7 +5,7 @@ food-science rule engine, two ML models (suitability classification and shelf-li
 and a transparent multi-criteria optimizer. Outputs are decision support, **not** regulatory or
 food-safety certification.
 
-**Status:** Phase 2 (data) of 8, in progress. See `CLAUDE.md` for the phase plan and project rules.
+**Status:** Phase 3 (intelligence engine) of 4 implemented. See `CLAUDE.md` for the phase plan and rules.
 Runs fully locally: SQLite database file, local datasets, no server needed.
 
 **Data:** real reference data (USDA FDC composition, FDA pH, one published shelf-life study) plus
@@ -16,13 +16,12 @@ Runs fully locally: SQLite database file, local datasets, no server needed.
 
 ```
 backend/            Python package `packrec` (src layout), Alembic migrations, tests
-config/             Rule and weight-profile YAML (Phase 5)
+config/             rules (rules.yaml) and illustrative weight profiles (weights/*.json)
 data/               raw / interim / processed / demo (synthetic, NOT for training)
-docs/               architecture, database design, ADRs, model cards
-notebooks/          EDA and model comparison (Phases 3–4)
+docs/               architecture, database design, ADRs, data docs, ML model report (docs/ml/)
 artifacts/models/   Trained model files (gitignored)
 scripts/            CLI entry points
-frontend/           React + TypeScript (Phase 7)
+frontend/           React + TypeScript (Phase 4)
 ```
 
 ## Setup (Windows, Git Bash)
@@ -44,6 +43,19 @@ python -m venv .venv
 
 See `docs/data/obtaining_data.md` to re-download the raw sources.
 
+## Models and recommendations (Phase 3)
+
+```bash
+.venv/Scripts/python.exe scripts/train_models.py --mode demo-synthetic   # DEMO models + docs/ml/model_report.md (~1 min)
+.venv/Scripts/python.exe scripts/train_models.py --mode real             # refuses: real data insufficient
+.venv/Scripts/python.exe scripts/recommend.py --list
+.venv/Scripts/python.exe scripts/recommend.py --commodity "Chicken breast (skinless)" \
+    --temp 4 --rh 85 --transport regional --target 10 [--profile cost_first] [--json]
+```
+
+DEMO models are trained only on synthetic data and are **not validated**: their scores show
+agreement with the simulator, not real-world accuracy (ADR 005, ADR 006).
+
 ## Run tests
 
 ```bash
@@ -64,4 +76,5 @@ DATABASE_URL="postgresql+psycopg://u:p@localhost/x" ../.venv/Scripts/alembic.exe
 - `docs/architecture.md`: components, data flow, interfaces, open decisions
 - `docs/database.md`: ERD and integrity rules
 - `docs/decisions/`: Architecture Decision Records
-- `docs/data/`: data dictionary, search log, obtaining data, sufficiency report
+- `docs/data/`: data dictionary, search log, obtaining data, sufficiency report, synthetic data
+- `docs/ml/model_report.md`: model comparison, selection, explainability, limitations
