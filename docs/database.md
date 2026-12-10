@@ -56,6 +56,15 @@ erDiagram
 - `recommendation_result`: infeasible candidates cannot have a rank.
 - `structure_layer`: layer order is unique within a structure.
 
+## Phase 2 additions (migration `c3f1a9d4e210`, additive)
+
+- `source_locator` and `verification_status` (`extracted` / `verified` / `rejected`) on all evidence tables.
+- `shelf_life_experiment`: `experiment_key` (unique), `shelf_life_derivation`
+  (`reported` / `derived_threshold`), `derivation_note`. A derived value requires the note.
+- `suitability_label`: `evidence_quote` (required for `published_statement`), plus a new basis
+  `specification_derived`.
+- `packaging_structure.is_multilayer` is nullable: NULL means "not reported by the source".
+
 ## Deliberate choices
 
 - **Strings + CHECK instead of native ENUM types.** Adding a category is a simple migration, and

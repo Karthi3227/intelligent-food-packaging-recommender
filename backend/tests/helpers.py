@@ -2,17 +2,11 @@
 
 from __future__ import annotations
 
-from sqlalchemy import Engine, create_engine, event
+from sqlalchemy import Engine
+
+from packrec.db.session import make_engine
 
 
 def sqlite_engine(url: str = "sqlite+pysqlite:///:memory:") -> Engine:
-    """SQLite engine with foreign-key enforcement on (SQLite disables it by default)."""
-    engine = create_engine(url)
-
-    @event.listens_for(engine, "connect")
-    def _enable_fks(dbapi_conn, _record):  # pragma: no cover - trivial
-        cursor = dbapi_conn.cursor()
-        cursor.execute("PRAGMA foreign_keys=ON")
-        cursor.close()
-
-    return engine
+    """SQLite engine with foreign-key enforcement on (same hook the app uses)."""
+    return make_engine(url=url)

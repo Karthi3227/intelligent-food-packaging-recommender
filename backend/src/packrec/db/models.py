@@ -65,11 +65,30 @@ RECYCLABILITY_CLASSES = (
     "widely_recyclable", "limited_recyclability", "not_recyclable",
     "compostable_industrial", "compostable_home", "unknown",
 )
-LABEL_BASES = ("experimental", "published_statement", "expert_review")
+LABEL_BASES = ("experimental", "published_statement", "expert_review", "specification_derived")
+VERIFICATION_STATUSES = ("extracted", "verified", "rejected")
+SHELF_LIFE_DERIVATIONS = ("reported", "derived_threshold")
 MODEL_TASKS = ("suitability", "shelf_life")
 
 
 # --- Provenance ---------------------------------------------------------------------
+class EvidenceMixin:
+    """Locator + verification state for any extracted value (ADR 003, Phase 2 P3/P6).
+
+    ``verification_status`` starts as ``extracted``. Only rows a human has checked against
+    the source document become ``verified``, and only verified rows may be used for training.
+    """
+
+    source_locator: Mapped[str | None] = mapped_column(String(200))  # e.g. "Table 3, p. 6"
+    verification_status: Mapped[str] = mapped_column(
+        String(20),
+        CheckConstraint(_in("verification_status", VERIFICATION_STATUSES),
+                        name="verification_status_valid"),
+        default="extracted",
+        server_default="extracted",
+    )
+
+
 class Source(TimestampMixin, Base):
     """A citable origin of data: paper, standard, datasheet, database or expert review."""
 
@@ -107,7 +126,7 @@ class FoodCommodity(TimestampMixin, Base):
     )
 
 
-class FoodProperty(Base):
+class FoodProperty(EvidenceMixin, Base):
     """One measured property value of a commodity (moisture, fat, pH, a_w, respiration rate...).
 
     ``property_name`` vocabulary is validated in Phase 2 preprocessing, not by a CHECK,
@@ -163,7 +182,8 @@ class PackagingStructure(TimestampMixin, Base):
     name: Mapped[str] = mapped_column(String(200), unique=True)  # e.g. "PET12/ALU9/LDPE50"
     package_format: Mapped[str] = mapped_column(String(40))
     total_thickness_um: Mapped[float | None] = mapped_column(Float)
-    is_multilayer: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    # None = not reported by the source (do not guess).
+    is_multilayer: Mapped[bool | None] = mapped_column(Boolean)
     is_heat_sealable: Mapped[bool | None] = mapped_column(Boolean)
     description: Mapped[str | None] = mapped_column(Text)
 
@@ -194,7 +214,7 @@ class StructureLayer(Base):
     material: Mapped[PackagingMaterial] = relationship()
 
 
-class BarrierProperty(Base):
+class BarrierProperty(EvidenceMixin, Base):
     """OTR / WVTR / CO2TR measurement. Test conditions are required for comparability."""
 
     __tablename__ = "barrier_property"
@@ -222,7 +242,7 @@ class BarrierProperty(Base):
     source_id: Mapped[int] = mapped_column(ForeignKey("source.id"), index=True)
 
 
-class MechanicalProperty(Base):
+class MechanicalProperty(EvidenceMixin, Base):
     """Tensile strength, elongation, puncture resistance, seal strength, ..."""
 
     __tablename__ = "mechanical_property"
@@ -244,7 +264,7 @@ class MechanicalProperty(Base):
     source_id: Mapped[int] = mapped_column(ForeignKey("source.id"), index=True)
 
 
-class CostRecord(Base):
+class CostRecord(EvidenceMixin, Base):
     __tablename__ = "cost_record"
     __table_args__ = (
         CheckConstraint("value >= 0", name="value_non_negative"),
@@ -263,7 +283,7 @@ class CostRecord(Base):
     source_id: Mapped[int] = mapped_column(ForeignKey("source.id"), index=True)
 
 
-class SustainabilityRecord(Base):
+class SustainabilityRecord(EvidenceMixin, Base):
     __tablename__ = "sustainability_record"
     __table_args__ = (
         CheckConstraint(
@@ -310,7 +330,7 @@ class Study(TimestampMixin, Base):
     experiments: Mapped[list[ShelfLifeExperiment]] = relationship(back_populates="study")
 
 
-class ShelfLifeExperiment(Base):
+class ShelfLifeExperiment(EvidenceMixin, Base):
     """One observed shelf-life result (a treatment arm) extracted from a study."""
 
     __tablename__ = "shelf_life_experiment"
@@ -318,6 +338,12 @@ class ShelfLifeExperiment(Base):
         CheckConstraint(_in("atmosphere", ATMOSPHERES), name="atmosphere_valid"),
         CheckConstraint(_in("extraction_method", EXTRACTION_METHODS), name="extraction_valid"),
         CheckConstraint("shelf_life_days >= 0", name="shelf_life_non_negative"),
+        CheckConstraint(_in("shelf_life_derivation", SHELF_LIFE_DERIVATIONS),
+                        name="derivation_valid"),
+        CheckConstraint(
+            "shelf_life_derivation <> 'derived_threshold' OR derivation_note IS NOT NULL",
+            name="derived_needs_note",
+        ),
         CheckConstraint(_nullable_range("storage_rh_percent", 0, 100), name="rh_range"),
         CheckConstraint(_nullable_range("gas_o2_percent", 0, 100), name="o2_range"),
         CheckConstraint(_nullable_range("gas_co2_percent", 0, 100), name="co2_range"),
@@ -326,6 +352,8 @@ class ShelfLifeExperiment(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     study_id: Mapped[int] = mapped_column(ForeignKey("study.id", ondelete="CASCADE"), index=True)
+    # Stable natural key used by curated CSVs, e.g. "smith2020-beef-T3".
+    experiment_key: Mapped[str | None] = mapped_column(String(120), unique=True)
     batch_id: Mapped[str | None] = mapped_column(String(100))
     commodity_id: Mapped[int] = mapped_column(ForeignKey("food_commodity.id"), index=True)
     structure_id: Mapped[int] = mapped_column(ForeignKey("packaging_structure.id"), index=True)
@@ -339,12 +367,18 @@ class ShelfLifeExperiment(Base):
     # True = the study ended before the endpoint was reached (shelf life >= the value given).
     is_censored: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     extraction_method: Mapped[str] = mapped_column(String(30))
+    # "reported" = stated by the authors. "derived_threshold" = computed from a time series
+    # with a cited standard threshold (P5); derivation_note must say which threshold and source.
+    shelf_life_derivation: Mapped[str] = mapped_column(
+        String(20), default="reported", server_default="reported"
+    )
+    derivation_note: Mapped[str | None] = mapped_column(Text)
     notes: Mapped[str | None] = mapped_column(Text)
 
     study: Mapped[Study] = relationship(back_populates="experiments")
 
 
-class SuitabilityLabel(Base):
+class SuitabilityLabel(EvidenceMixin, Base):
     """A suitable / not-suitable label for (commodity, structure, conditions).
 
     Labels must come from evidence, never from the rule engine (circularity). An
@@ -363,6 +397,10 @@ class SuitabilityLabel(Base):
             "label_basis <> 'experimental' OR derived_from_experiment_id IS NOT NULL",
             name="experimental_needs_experiment",
         ),
+        CheckConstraint(
+            "label_basis <> 'published_statement' OR evidence_quote IS NOT NULL",
+            name="published_needs_quote",
+        ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -377,6 +415,7 @@ class SuitabilityLabel(Base):
     label_basis: Mapped[str] = mapped_column(String(30))
     criteria: Mapped[str] = mapped_column(Text)  # the documented criterion used for the label
     reviewer: Mapped[str | None] = mapped_column(String(200))
+    evidence_quote: Mapped[str | None] = mapped_column(Text)  # verbatim author statement
     derived_from_experiment_id: Mapped[int | None] = mapped_column(
         ForeignKey("shelf_life_experiment.id")
     )

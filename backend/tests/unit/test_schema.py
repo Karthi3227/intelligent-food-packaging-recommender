@@ -72,6 +72,12 @@ class SchemaTests(unittest.TestCase):
         self.session.commit()
         self.assertEqual(self.session.scalars(select(m.StructureLayer)).all(), [])
 
+    def test_multilayer_unknown_stays_null(self):
+        s = m.PackagingStructure(name="unreported", package_format="pouch")
+        self.session.add(s)
+        self.session.commit()
+        self.assertIsNone(s.is_multilayer, "unknown must not silently become False")
+
     def test_duplicate_layer_order_rejected(self):
         self.session.add(m.StructureLayer(structure_id=self.struct.id, material_id=self.mat.id,
                                           layer_order=1))
@@ -105,7 +111,8 @@ class SchemaTests(unittest.TestCase):
     def _label(self, **overrides):
         values = dict(commodity_id=self.food.id, structure_id=self.struct.id,
                       storage_type="chilled", is_suitable=True, criteria="fixture",
-                      source_id=self.src.id, label_basis="published_statement")
+                      source_id=self.src.id, label_basis="published_statement",
+                      evidence_quote="fixture quote")
         values.update(overrides)
         return m.SuitabilityLabel(**values)
 
@@ -116,6 +123,42 @@ class SchemaTests(unittest.TestCase):
 
     def test_experimental_label_requires_linked_experiment(self):
         self._assert_rejected(self._label(label_basis="experimental"))
+
+    def test_published_label_requires_quote(self):
+        self._assert_rejected(self._label(evidence_quote=None))
+
+    def test_specification_derived_basis_allowed(self):
+        self.session.add(self._label(label_basis="specification_derived"))
+        self.session.flush()
+
+    def _experiment(self, **overrides):
+        study = m.Study(study_key=f"s{len(overrides)}", source_id=self.src.id,
+                        shelf_life_definition="fixture", endpoint_type="microbial")
+        self.session.add(study)
+        self.session.commit()
+        values = dict(study_id=study.id, commodity_id=self.food.id,
+                      structure_id=self.struct.id, atmosphere="vacuum", storage_temp_c=4,
+                      shelf_life_days=10, extraction_method="table")
+        values.update(overrides)
+        return m.ShelfLifeExperiment(**values)
+
+    def test_evidence_defaults_to_extracted_and_reported(self):
+        exp = self._experiment()
+        self.session.add(exp)
+        self.session.flush()
+        self.assertEqual(exp.verification_status, "extracted")
+        self.assertEqual(exp.shelf_life_derivation, "reported")
+
+    def test_invalid_verification_status_rejected(self):
+        self._assert_rejected(self._experiment(verification_status="maybe"))
+
+    def test_derived_shelf_life_requires_note(self):
+        self._assert_rejected(self._experiment(shelf_life_derivation="derived_threshold"))
+
+    def test_duplicate_experiment_key_rejected(self):
+        self.session.add(self._experiment(experiment_key="k1"))
+        self.session.flush()
+        self._assert_rejected(self._experiment(experiment_key="k1", batch_id="b"))
 
     def test_carbon_footprint_requires_lca_boundary(self):
         self._assert_rejected(m.SustainabilityRecord(

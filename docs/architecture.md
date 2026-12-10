@@ -60,9 +60,9 @@ low-confidence, and the system can still rank using rules + cost + sustainabilit
 
 | ID | Decision | Needed by |
 |---|---|---|
-| D5 | Suitability-label strategy (experiment-derived vs published vs expert-reviewed) | Phase 2 |
-| D6 | Initial commodity scope (a few categories in depth vs broad) | Phase 2 |
+| D5 | Labels: published evidence primary, spec-derived separate (P4) | **Decided** (Phase 2) |
+| D6 | Scope: produce, chilled meat/poultry, dairy/cheese, dry snacks | **Decided** (Phase 2) |
 | D7 | Objective normalization (in-set min-max vs fixed reference ranges); capping shelf life at target | Phase 5 |
-| D8 | Named domain-expert reviewer (e.g. faculty guide) | Phase 2 |
-| D9 | Whether raw source extracts are committed to Git (licensing) | Phase 2 |
-| D10 | DB driver (psycopg) and test runner (pytest) | When live PostgreSQL is used |
+| D8 | No named expert reviewer; expert review is a future improvement | **Decided** (Phase 2) |
+| D9 | Raw data local only; curated values + docs committed | **Decided** (Phase 2) |
+| D10 | SQLite for local MVP (ADR 004); pytest adopted; psycopg not needed | **Decided** (Phase 2) |

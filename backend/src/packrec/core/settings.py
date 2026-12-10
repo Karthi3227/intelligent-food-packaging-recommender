@@ -13,6 +13,8 @@ from pathlib import Path
 # Repository root: backend/src/packrec/core/settings.py -> parents[4]
 REPO_ROOT = Path(__file__).resolve().parents[4]
 DEFAULT_ENV_FILE = REPO_ROOT / ".env"
+# Local-MVP default (ADR 004): a SQLite file inside the repo (gitignored via *.db).
+DEFAULT_DATABASE_URL = "sqlite:///data/packrec.db"
 
 
 class SettingsError(RuntimeError):
@@ -46,13 +48,28 @@ def parse_env_file(path: Path) -> dict[str, str]:
     return values
 
 
+def resolve_sqlite_url(url: str, base_dir: Path = REPO_ROOT) -> str:
+    """Make a relative SQLite file path absolute against the repo root.
+
+    ``sqlite:///data/packrec.db`` would otherwise depend on the current working directory.
+    In-memory and already-absolute URLs are returned unchanged.
+    """
+    for prefix in ("sqlite+pysqlite:///", "sqlite:///"):
+        if url.startswith(prefix):
+            path_part = url[len(prefix):]
+            if not path_part or path_part == ":memory:" or Path(path_part).is_absolute():
+                return url
+            return prefix + (base_dir / path_part).resolve().as_posix()
+    return url
+
+
 def load_settings(env_file: Path | None = DEFAULT_ENV_FILE) -> Settings:
-    """Build Settings. Raises SettingsError if a required key is missing."""
+    """Build Settings.
+
+    Precedence: ``DATABASE_URL`` env var > ``.env`` file > local SQLite default (ADR 004).
+    """
     file_values = parse_env_file(env_file) if env_file is not None else {}
-    database_url = os.environ.get("DATABASE_URL") or file_values.get("DATABASE_URL")
-    if not database_url:
-        raise SettingsError(
-            "DATABASE_URL is not set. Copy .env.example to .env and fill it in, "
-            "or export DATABASE_URL."
-        )
-    return Settings(database_url=database_url)
+    database_url = (
+        os.environ.get("DATABASE_URL") or file_values.get("DATABASE_URL") or DEFAULT_DATABASE_URL
+    )
+    return Settings(database_url=resolve_sqlite_url(database_url))

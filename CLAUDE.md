@@ -22,16 +22,14 @@ React + TypeScript, Git/GitHub.
 
 ## 2. Phase discipline (mandatory)
 
+**Reduced to four phases by user decision (2026-12-10):**
+
 | Phase | Scope |
 |---|---|
-| 1 | Foundation: requirements, architecture, repo structure, database design |
-| 2 | Dataset discovery, collection, validation, preprocessing, data documentation |
-| 3 | EDA, statistical analysis, visualizations |
-| 4 | Suitability classification, shelf-life regression, model comparison, evaluation, persistence |
-| 5 | Rule engine, candidate filtering, hybrid recommendation engine, optimization |
-| 6 | FastAPI backend, DB integration, validation, prediction endpoints |
-| 7 | React frontend: dashboard, forms, results, comparisons |
-| 8 | Integration, testing, error handling, deployment prep, final documentation |
+| 1 | Foundation: requirements, architecture, repo structure, database design (**done**) |
+| 2 | Data engineering and dataset preparation: real + clearly labelled synthetic data (**in progress**) |
+| 3 | ML models (RF classifier + RF regressor, with comparisons), EDA as needed, rule engine, recommendation engine, optimization |
+| 4 | FastAPI, React frontend, integration, testing, local run scripts, documentation |
 
 - Work **only** on the currently approved phase. Do not skip phases or implement future phases early.
 - Before implementing each phase, explain: the objective, design/architecture, tools/algorithms, the files
@@ -40,22 +38,43 @@ React + TypeScript, Git/GitHub.
   limitations/improvements, and a short interview-oriented learning summary.
 - The user is an AIML student building this for internships. Explanations should teach, not just report.
 
-**Current status (2026-12-10):** Phase 1 implemented, awaiting review and commit approval.
-Phase 2 not started.
+**Current status (2026-12-10):** Phase 1 committed (`dd29eb3`). Phase 2 plan approved (P1-P9
+as recommended). Infrastructure, FDC + FDA pH reference data and the meat **pilot** are done
+(uncommitted). The user then changed the data strategy: **stop large paper searches**, keep the collected
+real data, and add clearly labelled synthetic datasets so the ML pipeline and app can be demonstrated.
+The synthetic-data plan was presented and is awaiting approval. Nothing synthetic has been generated yet.
+
+**Scope (user decision):** a portfolio project. A **locally running** full-stack app demonstrated on a
+laptop. No cloud hosting or production infrastructure. Use local datasets and locally saved models,
+and prefer simple, reliable local tools. Phase 4 means "local run scripts + docs", not online deployment.
+
+**Approved data decisions (2026-12-10):**
+- D5 labels: published experimental studies and validated specifications are primary. Expert/rule-derived
+  labels are allowed only as a clearly separate basis. Never fabricate. Report insufficiency.
+- D6 scope: fresh fruits & vegetables, chilled meat & poultry, dairy & cheese, dry snacks. Choose
+  commodities by real data availability, not forced coverage.
+- D8: no named expert reviewer. Expert review is not a dependency; it is a future improvement.
+- D9: main raw datasets stay local (gitignored). Commit only small licence-permitting samples + data
+  docs + instructions for obtaining data. Never commit DBs, large or restricted data, or secrets.
+- Do not discard or rewrite existing migrations without explaining the impact and getting approval.
 
 **Environment facts:**
-- Python 3.14 venv at `.venv/`. Approved deps so far: SQLAlchemy, Alembic.
-- Not approved yet: psycopg, pytest, PyYAML, pydantic-settings. Tests use stdlib `unittest`:
-  `cd backend && ../.venv/Scripts/python.exe -m unittest discover -s tests -t . -v`
-- PostgreSQL: native Windows install, done by the user (pending). No Docker on this machine.
-- Open decisions D5–D10 are listed in `docs/architecture.md`.
+- Python 3.14 venv at `.venv/`. Approved deps: SQLAlchemy, Alembic, pandas, pytest.
+  Not approved: psycopg, PyYAML (Phase 5), pydantic-settings.
+- Tests: `cd backend && ../.venv/Scripts/python.exe -m pytest -q`
+- Database: **SQLite** `data/packrec.db` (ADR 004), rebuilt from `data/curated/` by
+  `scripts/ingest.py --reset`. The schema stays PostgreSQL-compatible.
+- Data workflow: AI-drafted rows are `extracted`. Only the user marks rows `verified`, and only verified,
+  non-synthetic rows count for training. Never resolve in-paper conflicts silently; record them in `notes`.
 
 ## 3. Scientific integrity rules (non-negotiable)
 
 - **Never fabricate data, labels, shelf-life values, sources or model metrics.**
-- Synthetic data is allowed **only** for software demos/tests. It lives under `data/demo/` or test
-  fixtures, is labelled `SYNTHETIC — NOT FOR TRAINING` in filename/metadata, and must never enter
-  training pipelines. Training code must refuse any dataset flagged synthetic.
+- Synthetic data is allowed for software demos, tests and an **explicitly configured demonstration-
+  training workflow** (user decision, 2026-12-10). It must be labelled synthetic in its source,
+  filename/metadata and outputs. The **real** training path must keep refusing synthetic rows. Synthetic and
+  real records are **never silently mixed**. Synthetic-trained models are marked as demo, unvalidated,
+  and their metrics are never presented as real-world accuracy.
 - Suitability labels must come from validated experiments, published evidence, or documented
   expert-reviewed criteria (record the reviewer and the criteria). Labels must **not** be generated by the same
   rules the rule engine uses to filter, because that is circular.

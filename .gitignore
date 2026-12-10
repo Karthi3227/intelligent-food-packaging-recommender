@@ -33,3 +33,11 @@ frontend/dist/
 Thumbs.db
 .vscode/
 .idea/
+
+# Data (D9): raw downloads stay local; curated CSVs + docs are committed.
+data/raw/*
+!data/raw/README.md
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep

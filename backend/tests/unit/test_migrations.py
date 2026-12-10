@@ -17,6 +17,7 @@ from alembic.autogenerate import compare_metadata
 from alembic.config import Config
 from alembic.migration import MigrationContext
 from sqlalchemy import inspect
+from sqlalchemy.exc import IntegrityError
 
 from packrec.db.base import Base
 from tests.helpers import sqlite_engine
@@ -47,6 +48,29 @@ class MigrationTests(unittest.TestCase):
             with engine.connect() as conn:
                 diff = compare_metadata(MigrationContext.configure(conn), Base.metadata)
                 self.assertEqual(diff, [], f"models and migration differ: {diff}")
+        finally:
+            engine.dispose()
+
+        # Constraints added by the hand-written Phase 2 migration are enforced.
+        engine = sqlite_engine(self.url)
+        try:
+            with engine.begin() as conn:
+                conn.exec_driver_sql(
+                    "INSERT INTO source (source_key, source_type, citation) "
+                    "VALUES ('k', 'other', 'TEST FIXTURE')")
+                conn.exec_driver_sql(
+                    "INSERT INTO food_commodity (name, category) VALUES ('f', 'c')")
+                conn.exec_driver_sql(
+                    "INSERT INTO food_property (commodity_id, property_name, value, unit, "
+                    "source_id) VALUES (1, 'ph', 6.0, 'pH', 1)")
+                status = conn.exec_driver_sql(
+                    "SELECT verification_status FROM food_property").scalar_one()
+                self.assertEqual(status, "extracted")
+            with self.assertRaises(IntegrityError):
+                with engine.begin() as conn:
+                    conn.exec_driver_sql(
+                        "INSERT INTO food_property (commodity_id, property_name, value, unit, "
+                        "source_id, verification_status) VALUES (1, 'ph', 6.0, 'pH', 1, 'bad')")
         finally:
             engine.dispose()
 

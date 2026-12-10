@@ -1,0 +1,19 @@
+commodity,category,fdc_id,fdc_description,verification_status,notes
+Strawberry,fresh_fruits_vegetables,167762,"Strawberries, raw",extracted,
+Lettuce (romaine),fresh_fruits_vegetables,169247,"Lettuce, cos or romaine, raw",extracted,
+Lettuce (iceberg),fresh_fruits_vegetables,169248,"Lettuce, iceberg (includes crisphead types), raw",extracted,
+Mushroom (white button),fresh_fruits_vegetables,169251,"Mushrooms, white, raw",extracted,
+Tomato,fresh_fruits_vegetables,170457,"Tomatoes, red, ripe, raw, year round average",extracted,
+Apple,fresh_fruits_vegetables,171688,"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",extracted,Whole apple composition; fresh-cut apple studies would map here too
+Beef (ground 80/20),chilled_meat_poultry,174036,"Beef, ground, 80% lean meat / 20% fat, raw",extracted,Fat level varies by product; 80/20 chosen as common retail reference
+Beef (top sirloin steak),chilled_meat_poultry,168726,"Beef, top sirloin, steak, separable lean and fat, trimmed to 1/8"" fat, all grades, raw",extracted,
+Chicken breast (skinless),chilled_meat_poultry,171077,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",extracted,
+Pork loin,chilled_meat_poultry,167818,"Pork, fresh, loin, whole, separable lean and fat, raw",extracted,
+Mozzarella (whole milk),dairy_cheese,170845,"Cheese, mozzarella, whole milk",extracted,
+Ricotta (whole milk),dairy_cheese,170851,"Cheese, ricotta, whole milk",extracted,
+Cheddar,dairy_cheese,173414,"Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",extracted,
+Cottage cheese (creamed),dairy_cheese,172179,"Cheese, cottage, creamed, large or small curd",extracted,
+Potato chips (plain salted),dry_snacks,169677,"Snacks, potato chips, plain, salted",extracted,
+Peanuts (dry-roasted salted),dry_snacks,174262,"Peanuts, all types, dry-roasted, with salt",extracted,
+Saltine crackers,dry_snacks,172746,"Crackers, saltines (includes oyster, soda, soup)",extracted,
+Chicken thigh (with skin),chilled_meat_poultry,172385,"Chicken, broilers or fryers, thigh, meat and skin, raw",extracted,Added for Ntzimani et al. 2023 (thighs; samples included skin)

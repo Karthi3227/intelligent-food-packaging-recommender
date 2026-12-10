@@ -5,7 +5,8 @@ food-science rule engine, two ML models (suitability classification and shelf-li
 and a transparent multi-criteria optimizer. Outputs are decision support, **not** regulatory or
 food-safety certification.
 
-**Status:** Phase 1 (foundation) of 8. See `CLAUDE.md` for the phase plan and project rules.
+**Status:** Phase 2 (data) of 8, in progress. See `CLAUDE.md` for the phase plan and project rules.
+Runs fully locally: SQLite database file, local datasets, no server needed.
 
 ## Repository layout
 
@@ -24,23 +25,33 @@ frontend/           React + TypeScript (Phase 7)
 
 ```bash
 python -m venv .venv
-.venv/Scripts/python.exe -m pip install -e backend
-cp .env.example .env          # then edit DATABASE_URL
+.venv/Scripts/python.exe -m pip install -e "backend[dev]"
+# optional: cp .env.example .env   (default DB is data/packrec.db)
 ```
+
+## Data pipeline
+
+```bash
+.venv/Scripts/python.exe scripts/ingest.py --validate-only   # check data/curated/*.csv
+.venv/Scripts/python.exe scripts/ingest.py --reset           # rebuild data/packrec.db
+.venv/Scripts/python.exe scripts/data_report.py              # sufficiency report
+```
+
+See `docs/data/obtaining_data.md` to re-download the raw sources.
 
 ## Run tests
 
 ```bash
 cd backend
-../.venv/Scripts/python.exe -m unittest discover -s tests -t . -v
+../.venv/Scripts/python.exe -m pytest -q
 ```
 
 ## Database migrations
 
 ```bash
 cd backend
-../.venv/Scripts/alembic.exe upgrade head --sql   # print PostgreSQL DDL (no DB needed)
-../.venv/Scripts/alembic.exe upgrade head         # apply (needs PostgreSQL + a driver)
+DATABASE_URL="postgresql+psycopg://u:p@localhost/x" ../.venv/Scripts/alembic.exe upgrade head --sql   # print PostgreSQL DDL (no server needed)
+../.venv/Scripts/alembic.exe upgrade head         # apply to the configured DB (SQLite by default)
 ```
 
 ## Documentation
@@ -48,3 +59,4 @@ cd backend
 - `docs/architecture.md`: components, data flow, interfaces, open decisions
 - `docs/database.md`: ERD and integrity rules
 - `docs/decisions/`: Architecture Decision Records
+- `docs/data/`: data dictionary, search log, obtaining data, sufficiency report

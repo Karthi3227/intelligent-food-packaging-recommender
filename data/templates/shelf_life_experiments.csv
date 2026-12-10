@@ -1,0 +1,1 @@
+experiment_key,study_key,batch_id,commodity,structure,atmosphere,gas_o2_percent,gas_co2_percent,gas_n2_percent,storage_temp_c,storage_rh_percent,shelf_life_days,is_censored,extraction_method,shelf_life_derivation,derivation_note,source_locator,verification_status,notes
